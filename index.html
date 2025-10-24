@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎂 Happy Birthday My Love 🎂</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      /* Blue starry background */
+      background: #001d4a;
+      color: white;
+      text-align: center;
+      overflow: hidden;
+      min-height: 100vh;
+    }
+  
+    /* Stars effect */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: transparent;
+      box-shadow:
+        20vw 10vh white,
+        50vw 40vh white,
+        80vw 20vh white,
+        30vw 70vh white,
+        60vw 80vh white,
+        10vw 50vh white,
+        90vw 60vh white,
+        40vw 30vh white,
+        70vw 10vh white,
+        25vw 85vh white;
+      animation: twinkle 2s infinite alternate;
+    }
+  
+    @keyframes twinkle {
+      from { opacity: 0.5; }
+      to { opacity: 1; }
+    }
+  
+    h1 {
+      margin-top: 80px;
+      font-size: 3rem;
+      animation: fadeInDown 1.5s ease;
+    }
+    p {
+      font-size: 1.3rem;
+      margin: 15px auto 30px;
+      max-width: 600px;
+      animation: fadeIn 2s ease;
+    }
+    .countdown {
+      font-size: 2rem;
+      font-weight: bold;
+      margin-bottom: 30px;
+      background: rgba(255,255,255,0.2);
+      display: inline-block;
+      padding: 20px 40px;
+      border-radius: 20px;
+      backdrop-filter: blur(10px);
+      animation: glow 2s infinite alternate;
+    }
+    @keyframes glow {
+      from { box-shadow: 0 0 15px #fff, 0 0 30px #69f0ae; }
+      to { box-shadow: 0 0 30px #fff, 0 0 60px #81d4fa; }
+    }
+    .btn-container {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .nav-btn {
+      background: linear-gradient(45deg, #69f0ae, #81d4fa);
+      color: white;
+      padding: 15px 40px;
+      border-radius: 25px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 1.1rem;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      transition: all 0.3s ease;
+    }
+    .nav-btn:hover {
+      transform: translateY(-5px) scale(1.05);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    }
+    footer {
+      position: fixed;
+      bottom: 20px;
+      width: 100%;
+      font-size: 1rem;
+      color: rgba(255,255,255,0.8);
+    }
+    .balloons {
+      position: absolute;
+      font-size: 2rem;
+      animation: floatUp 10s linear infinite;
+      pointer-events: none;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(100vh); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { transform: translateY(-100px); opacity: 0; }
+    }
+    canvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    .btn-container {
+  position: relative;
+  z-index: 10; /* make sure buttons are above everything */
+}
+.nav-btn {
+  pointer-events: auto;
+}
+
+  </style>
+  
+</head>
+<body>
+  <h1>🎉 Happy Birthday, Rounit! 💕</h1>
+  <p>Get ready for your special day — the countdown has begun! 🎂💖</p>
+
+  <div id="countdown" class="countdown"></div>
+
+  <div class="btn-container">
+  <a href="message.html" class="nav-btn">💌 Message</a>
+  <a href="surprise.html" class="nav-btn">🎁 Surprise</a>
+  </div>
+
+
+
+  <footer>Best Wishes from Shruti</footer>
+  
+  <canvas id="fireworks"></canvas>
+
+  <!-- Optional music -->
+  <!-- <audio autoplay loop>
+    <source src="assets/music.mp3" type="audio/mpeg">
+  </audio> -->
+<!-- Background music -->
+<audio id="bgMusic" autoplay loop style="display:none">
+    <source src="music.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+  
+  <script>
+    const music = document.getElementById('bgMusic');
+  
+    // Try to play on load
+    window.addEventListener('load', () => {
+      music.play().catch(() => {
+        // If blocked by browser, play on first click
+        document.body.addEventListener('click', () => music.play());
+      });
+    });
+  </script>
+  
+
+  <script>
+    // 🎈 Balloons
+    const emojis = ['🎈','🎉','🎂','💖','🌸'];
+    function createBalloon() {
+      const b = document.createElement('div');
+      b.className = 'balloons';
+      b.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+      b.style.left = Math.random() * 100 + '%';
+      b.style.animationDuration = (Math.random() * 5 + 5) + 's';
+      b.style.fontSize = (Math.random() * 1.5 + 1.5) + 'rem';
+      document.body.appendChild(b);
+      setTimeout(() => b.remove(), 10000);
+    }
+    setInterval(createBalloon, 800);
+
+    // ⏰ Countdown Timer
+    const countdownEl = document.getElementById("countdown");
+    const targetDate = new Date("October 26, 2025 00:00:00").getTime();
+
+    const timer = setInterval(() => {
+      const now = new Date().getTime();
+      const distance = targetDate - now;
+
+      if (distance <= 0) {
+        clearInterval(timer);
+        countdownEl.innerHTML = "🎉 It's your birthday! 💖🎂";
+        startFireworks();
+        return;
+      }
+
+      const d = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const h = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const m = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const s = Math.floor((distance % (1000 * 60)) / 1000);
+
+      countdownEl.innerHTML = `${d}d ${h}h ${m}m ${s}s`;
+    }, 1000);
+
+    // 🎆 Fireworks animation
+    function startFireworks() {
+      const canvas = document.getElementById('fireworks');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const fireworks = [];
+      function random(min, max) { return Math.random() * (max - min) + min; }
+
+      function createFirework() {
+        const colors = ['#ff1744', '#ff6b9d', '#fff176', '#69f0ae', '#81d4fa'];
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        const particles = [];
+        for (let i = 0; i < 50; i++) {
+          particles.push({
+            x: canvas.width / 2,
+            y: canvas.height / 2,
+            speed: random(2, 6),
+            angle: random(0, 2 * Math.PI),
+            alpha: 1,
+            color
+          });
+        }
+        fireworks.push(particles);
+      }
+
+      function draw() {
+        ctx.fillStyle = 'rgba(0,0,0,0.1)';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        fireworks.forEach((particles, index) => {
+          particles.forEach(p => {
+            p.x += Math.cos(p.angle) * p.speed;
+            p.y += Math.sin(p.angle) * p.speed;
+            p.alpha -= 0.01;
+            ctx.fillStyle = p.color;
+            ctx.globalAlpha = p.alpha;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, 3, 0, Math.PI * 2);
+            ctx.fill();
+          });
+          if (particles.every(p => p.alpha <= 0)) fireworks.splice(index, 1);
+        });
+        ctx.globalAlpha = 1;
+        requestAnimationFrame(draw);
+      }
+
+      setInterval(createFirework, 500);
+      draw();
+    }
+  </script>
+</body>
+</html>
